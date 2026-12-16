@@ -109,6 +109,7 @@ function parse() {
   var datav = cv.parse();
   var tab = ($("#analysis tr.Error").is("*")) ? TAB_STRUCT : TAB_DATA;
   $("div.checkm_results").show();
+  $("h2.tab_csv").show();
   $("#accordion").accordion("option", "active", tab);
 }
 
