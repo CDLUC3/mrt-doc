@@ -1,5 +1,4 @@
 require 'json'
-require 'json-schema'
 require 'yaml'
 
 Dir.glob('schemas/*.yaml').each do |file|
