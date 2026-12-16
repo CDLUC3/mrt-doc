@@ -11,6 +11,8 @@ phases:
     - aws s3 rm --recursive s3://${S3CFBUCKET}/sites/sampleFiles
     - aws s3 cp --recursive sampleFiles s3://${S3CFBUCKET}/sites/sampleFiles
     - aws s3 cp favicon.ico s3://${S3CFBUCKET}/favicon.ico
+    - aws s3 rm --recursive s3://${S3CFBUCKET}/schema
+    - aws s3 cp --recursive schema s3://${S3CFBUCKET}/schema
     - aws cloudfront create-invalidation --distribution-id ${CFDISTRIBUTIONID} --paths /sites/* --region us-east-1
 
   post_build:
