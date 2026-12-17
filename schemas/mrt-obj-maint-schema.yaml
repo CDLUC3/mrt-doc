@@ -34,6 +34,8 @@ properties:
           type: string
         mrt-arks:
           type: array
+          minItems: 1
+          maxItems: 1000
           items:
             type: string
             pattern: '^ark:/[0-9]+/[a-z][a-z0-9]+$'
