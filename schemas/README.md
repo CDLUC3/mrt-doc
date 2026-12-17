@@ -15,5 +15,5 @@ pip install check-jsonschema
 ## Test your files
 
 ```bash
-check-jsonschema --schemafile mrt-obj-maint-schema.yaml <filenanme>
+check-jsonschema --schemafile https://merritt.uc3dev.cdlib.org/schemas/mrt-obj-maint-schema.yaml <filenanme>
 ```

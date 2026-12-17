@@ -11,7 +11,6 @@ phases:
     - aws s3 rm --recursive s3://${S3CFBUCKET}/sites/sampleFiles
     - aws s3 cp --recursive sampleFiles s3://${S3CFBUCKET}/sites/sampleFiles
     - aws s3 cp favicon.ico s3://${S3CFBUCKET}/favicon.ico
-    - ruby schemas/convertYamlToJson.rb
     - aws s3 rm --recursive s3://${S3CFBUCKET}/schemas
     - aws s3 cp --recursive schemas s3://${S3CFBUCKET}/schemas
     - aws cloudfront create-invalidation --distribution-id ${CFDISTRIBUTIONID} --paths /sites/* --region us-east-1
