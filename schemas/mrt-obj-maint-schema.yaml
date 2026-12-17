@@ -1,4 +1,5 @@
 "$id": https://merritt.uc3dev.cdlib.org/schema/mrt-obj-maint-schema.yaml
+# note
 ---
 title: Merritt Object Maintenance Schema
 type: object
