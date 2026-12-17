@@ -7,7 +7,7 @@ required:
 - merritt-action
 - objects
 properties:
-  "$schema":
+  "schemaUrl":
     type: string
     format: uri
   merritt-action: 
