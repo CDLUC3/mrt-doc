@@ -14,6 +14,7 @@ phases:
     - aws s3 rm --recursive s3://${S3CFBUCKET}/schemas
     - aws s3 cp --recursive schemas s3://${S3CFBUCKET}/schemas
     - aws cloudfront create-invalidation --distribution-id ${CFDISTRIBUTIONID} --paths /sites/* --region us-east-1
+    - aws cloudfront create-invalidation --distribution-id ${CFDISTRIBUTIONID} --paths /schemas/* --region us-east-1
 
   post_build:
     on-failure: CONTINUE
