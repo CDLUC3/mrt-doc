@@ -106,3 +106,4 @@ flycheck_*.el
 design/aws-build/manual-deploy/*.pom
 design/aws-build/manual-deploy/*.war
 design/aws-build/manual-deploy/static
+schemas/sample.json
