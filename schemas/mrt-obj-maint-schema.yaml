@@ -1,4 +1,4 @@
-"$id": https://merritt.uc3dev.cdlib.org/schema/mrt-obj-maint-schema.yaml
+"$id": https://merritt.uc3dev.cdlib.org/schemas/mrt-obj-maint-schema.yaml
 title: Merritt Object Maintenance Schema
 type: object
 additionalProperties: false
@@ -9,6 +9,7 @@ properties:
   "schemaUrl":
     type: string
     format: uri
+    const: https://merritt.uc3dev.cdlib.org/schemas/mrt-obj-maint-schema.yaml
   merritt-action: 
     enum:
     - object-consolidate

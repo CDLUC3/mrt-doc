@@ -1,0 +1,133 @@
+"$id": https://merritt.uc3dev.cdlib.org/schemas/merritt-manifest-schema.yaml
+title: Merritt Manifest Schema
+type: object
+additionalProperties: false
+required:
+- contents
+properties:
+  "schemaUrl":
+    type: string
+    format: uri
+    value: https://merritt.uc3dev.cdlib.org/schemas/merritt-manifest-schema.yaml
+  contents:
+    type: object
+    oneOf:
+    - type: object
+      required:
+      - batch-manifests
+      properties:
+        batch-manifests:
+          type: array
+          items: &manifestitem
+            type: object
+          required:
+          - url
+          additionalProperties: false
+          properties:
+            url:
+              type: string
+            size:
+              type: number
+            mime:
+              type: string
+            fixity:
+              type: object
+              required:
+              - algorithm
+              - value
+              additionalProperties: false
+              properties:
+                algorithm:
+                  type: string
+                value:
+                  type: string
+            authentication-method-id:
+              type: string
+    - type: object
+      required:
+      - containers
+      properties:
+        containers:
+          type: array
+          items: 
+            type: object
+            <<: *manifestitem
+    - type: object
+      required:
+      - objects
+      properties:
+        objects:
+          type: array
+          items: 
+            type: object
+            required:
+            - files
+            additionalProperties: false
+            properties:
+              primary-id:
+                type: string
+              local-id:
+                type: array
+                items: 
+                  type: string
+              erc-who:
+                type: string
+              erc-what:
+                type: string
+              erc-when:
+                type: string
+              files:
+                type: array
+                items: 
+                  type: object
+                  required:
+                  - url
+                  additionalProperties: false
+                  properties:
+                    url:
+                      type: string
+                    merritt-pathname:
+                      type: string
+                    size:
+                      type: number
+                    mime:
+                      type: string
+                    fixity:
+                      type: object
+                      required:
+                      - algorithm
+                      - value
+                      additionalProperties: false
+                      properties:
+                        algorithm:
+                          type: string
+                        value:
+                          type: string
+                    authentication-method-id:
+                      type: string
+    - type: object
+      required:
+      - metadata-replacements
+      properties:
+        metadata-replacements:
+          type: array
+          items: 
+            type: object
+            anyOf:
+            - required:
+              - primary-id
+            - required:
+              - local-id
+            properties:
+              primary-id:
+                type: string
+              local-id:
+                type: array
+                items: 
+                  type: string
+              erc-who:
+                type: string
+              erc-what:
+                type: string
+              erc-when:
+                type: string
