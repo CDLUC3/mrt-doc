@@ -483,7 +483,6 @@ graph TD
   Gems -.-> Build
   subgraph ECR[ECR - MAIN ACCOUNT]
     Img[["`
-      mysql-ruby-lambda
       src-common
       src-admintool
       src-colladmin
